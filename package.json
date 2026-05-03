@@ -1,0 +1,33 @@
+{
+  "name": "hero-deploy-client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev:stub": "tauri dev --features stub-decoder",
+    "tauri:dev:real": "tauri dev --features real-decoder",
+    "tauri:dev:gst": "tauri dev --features gst-decoder,real-decoder",
+    "cargo:check:real": "cd src-tauri && cargo check --no-default-features --features real-decoder -vv",
+    "cargo:check:gst": "cd src-tauri && cargo check --no-default-features --features gst-decoder,real-decoder"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.10.1",
+    "naive-ui": "^2.44.1",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.32",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.1",
+    "@types/node": "^24.12.2",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.9",
+    "vue-tsc": "^3.2.7"
+  }
+}
